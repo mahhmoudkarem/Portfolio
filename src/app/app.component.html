@@ -1,0 +1,117 @@
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav-wrap">
+  <nav class="nav container">
+    <button class="brand" (click)="scrollTo('home')" aria-label="Go to home">
+      <img src="assets/mk-logo.png" alt="MK logo"><span>MK</span>
+    </button>
+    <div class="nav-links" [class.open]="menuOpen()">
+      @for (item of ['home','about','skills','experience','projects','education','contact']; track item) {
+        <button [class.active]="active() === item" (click)="scrollTo(item)">{{ item | titlecase }}</button>
+      }
+    </div>
+    <div class="nav-actions">
+      <button class="icon-btn" (click)="toggleTheme()" [attr.aria-label]="dark() ? 'Switch to light mode' : 'Switch to dark mode'">{{ dark() ? '☼' : '☾' }}</button>
+      <button class="nav-cta" (click)="scrollTo('contact')">Let's Connect <span>↗</span></button>
+      <button class="menu-btn" (click)="toggleMenu()" aria-label="Toggle menu">☰</button>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <section id="home" class="hero section container">
+    <div class="hero-copy reveal">
+      <div class="eyebrow"><span class="pulse"></span> FULL-STACK DEVELOPER</div>
+      <h1>Building web experiences with <em>Angular</em> & <strong>ASP.NET Core.</strong></h1>
+      <p class="lead">I'm {{ profile.name }}, a Full-Stack Developer focused on scalable, maintainable and high-performance web applications.</p>
+      <div class="hero-actions"><button class="primary" (click)="scrollTo('projects')">View My Projects <span>↗</span></button><button class="secondary" (click)="scrollTo('contact')">Let's Connect</button></div>
+      <div class="socials"><a [href]="'https://github.com/' + profile.github" target="_blank" rel="noreferrer">GitHub <span>↗</span></a><a [href]="'https://www.linkedin.com/in/' + profile.linkedin" target="_blank" rel="noreferrer">LinkedIn <span>↗</span></a><a [href]="'mailto:' + profile.email">Email <span>↗</span></a></div>
+    </div>
+    <div class="hero-visual reveal delay">
+      <div class="orb orb-a"></div><div class="orb orb-b"></div>
+      <div class="portrait-frame"><div class="portrait-ring"></div><img src="assets/profile.jpg" alt="Professional portrait of Mahmoud Karem"></div>
+      <div class="stack-card angular"><span>◈</span><b>Angular</b><small>Frontend</small></div>
+      <div class="stack-card dotnet"><span>▣</span><b>ASP.NET Core</b><small>Backend</small></div>
+      <div class="code-card"><span>01</span><div><b>Clean Architecture</b><small>Build • Scale • Maintain</small></div></div>
+    </div>
+  </section>
+
+  <div class="ticker"><div class="ticker-inner">ANGULAR <span>✦</span> ASP.NET CORE <span>✦</span> CLEAN ARCHITECTURE <span>✦</span> RESTFUL APIs <span>✦</span> SQL SERVER <span>✦</span> REDIS <span>✦</span> TYPESCRIPT <span>✦</span> C# <span>✦</span></div></div>
+
+  <section id="about" class="section container">
+    <div class="section-head"><span>01 / ABOUT</span><h2>Turning technical ideas into <i>real products.</i></h2></div>
+    <div class="about-grid"><div class="about-text"><p>{{ profile.summary }}</p><p>My approach combines a modern Angular frontend with robust .NET backends, clean architecture and practical performance patterns.</p><div class="mini-stats"><div><b>Angular</b><span>Frontend</span></div><div><b>.NET</b><span>Backend</span></div><div><b>SQL</b><span>Data</span></div></div></div><div class="profile-card"><img src="assets/mk-logo.png" alt="MK logo"><div><span>Based in</span><b>{{ profile.location }}</b></div><div><span>Education</span><b>Computer Science</b></div><div><span>Focus</span><b>Angular + ASP.NET Core</b></div><div><span>Current path</span><b>Full-Stack Development</b></div></div></div>
+  </section>
+
+  <section id="skills" class="section section-soft">
+    <div class="container"><div class="section-head"><span>02 / TECH STACK</span><h2>A stack built for <i>serious web apps.</i></h2></div><div class="skills-grid">@for (group of skillGroups; track group.title) {<article class="skill-card"><div class="skill-icon">{{ group.icon }}</div><h3>{{ group.title }}</h3><div class="chips">@for (skill of group.skills; track skill){<span>{{ skill }}</span>}</div></article>}</div></div>
+  </section>
+
+  <section class="section architecture container"><div class="section-head"><span>03 / ARCHITECTURE</span><h2>From UI to database, <i>layered by design.</i></h2></div><div class="architecture-flow"><div class="layer front"><span>01</span><b>Angular</b><small>SPA • RxJS • SCSS</small></div><div class="connector">→</div><div class="layer api"><span>02</span><b>RESTful API</b><small>Auth • Validation • DTOs</small></div><div class="connector">→</div><div class="layer backend"><span>03</span><b>ASP.NET Core</b><small>Clean Architecture • SOLID</small></div><div class="connector">→</div><div class="layer data"><span>04</span><b>Data Layer</b><small>EF Core • SQL Server • Redis</small></div></div><div class="architecture-tags"><span>JWT</span><span>RBAC</span><span>Repository Pattern</span><span>Specification Pattern</span><span>Pagination</span><span>Filtering</span><span>OAuth</span></div></section>
+
+  <section id="experience" class="section section-soft"><div class="container"><div class="section-head"><span>04 / EXPERIENCE</span><h2>Learning by <i>building.</i></h2></div><article class="experience-card"><div class="timeline-dot"></div><div class="exp-top"><div><span class="eyebrow">09 / 2024</span><h3>{{ experience.role }}</h3><b>{{ experience.company }}</b></div><span class="location">{{ experience.location }}</span></div><ul>@for (item of experience.bullets; track item){<li>{{ item }}</li>}</ul><div class="chips"><span>Angular</span><span>ASP.NET Core</span><span>REST APIs</span><span>Clean Architecture</span><span>SOLID</span></div></article></div></section>
+
+  <section id="projects" class="section container projects-section">
+    <div class="section-head project-section-head">
+      <div>
+        <span>05 / SELECTED WORK</span>
+        <h2>Projects that show <i>how I build.</i></h2>
+      </div>
+      <p>Real projects from my CV, presented as focused technical case studies.</p>
+    </div>
+
+    <div class="projects-grid">
+      @for (project of projects; track project.id; let i = $index) {
+        <article class="project-card" [class.featured]="project.featured" (click)="openProject(project)">
+          <div class="project-visual">
+            <div class="project-topline">
+              <span class="project-index">0{{ i + 1 }}</span>
+              @if (project.featured) { <span class="featured-badge">Featured</span> }
+            </div>
+
+            <div class="project-grid-lines"></div>
+            <div class="project-orbit orbit-one"></div>
+            <div class="project-orbit orbit-two"></div>
+            <div class="project-mark">
+              <img src="assets/mk-logo.png" alt="MK logo">
+            </div>
+
+            <div class="project-visual-content">
+              <span>{{ project.category }}</span>
+              <strong>{{ project.title }}</strong>
+            </div>
+          </div>
+
+          <div class="project-body">
+            <div class="project-heading">
+              <div>
+                <span class="project-number">PROJECT 0{{ i + 1 }}</span>
+                <h3>{{ project.title }}</h3>
+              </div>
+              <span class="project-arrow">↗</span>
+            </div>
+
+            <p>{{ project.description }}</p>
+
+            <div class="chips project-chips">
+              @for (tech of project.technologies.slice(0, 5); track tech) {
+                <span>{{ tech }}</span>
+              }
+            </div>
+
+            <button class="project-link" type="button" (click)="$event.stopPropagation(); openProject(project)">
+              View case study <span>↗</span>
+            </button>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section id="education" class="section section-soft"><div class="container"><div class="section-head"><span>06 / EDUCATION</span><h2>Building the foundation <i>for what's next.</i></h2></div><div class="education-card"><div class="edu-logo"><img src="assets/mk-logo.png" alt="MK logo"></div><div><span>{{ education.date }}</span><h3>{{ education.degree }}</h3><b>{{ education.institution }}</b><p>{{ education.location }}</p></div></div><div class="languages">@for (lang of languages; track lang.name){<div><span>Language</span><b>{{ lang.name }}</b><small>{{ lang.level }}</small></div>}</div></div></section>
+
+  <section id="contact" class="section contact container"><div class="contact-panel"><div class="contact-copy"><span class="eyebrow">07 / CONTACT</span><h2>Have an idea?<br><i>Let's build it.</i></h2><p>I'm open to opportunities, collaborations and interesting web projects.</p><div class="contact-links"><a [href]="'mailto:' + profile.email"><small>Email</small><b>{{ profile.email }}</b><span>↗</span></a><a [href]="'tel:' + profile.phone"><small>Phone</small><b>{{ profile.phone }}</b><span>↗</span></a><a [href]="'https://www.linkedin.com/in/' + profile.linkedin" target="_blank" rel="noreferrer"><small>LinkedIn</small><b>{{ profile.linkedin }}</b><span>↗</span></a><a [href]="'https://github.com/' + profile.github" target="_blank" rel="noreferrer"><small>GitHub</small><b>{{ profile.github }}</b><span>↗</span></a></div></div><form class="contact-form" #form="ngForm" (ngSubmit)="form.valid && submitContact()"><label>Name<input required name="name" [(ngModel)]="contact.name" placeholder="Your name"></label><label>Email<input required email name="email" [(ngModel)]="contact.email" placeholder="you@example.com"></label><label>Subject<input required name="subject" [(ngModel)]="contact.subject" placeholder="Let's work together"></label><label>Message<textarea required name="message" [(ngModel)]="contact.message" rows="5" placeholder="Tell me about your project..."></textarea></label><button class="primary" type="submit">Send Message <span>↗</span></button>@if(sent()){<div class="success">Thanks — the form is ready to connect to your email/API service.</div>}</form></div></section>
+</main>
+
+<footer class="footer"><div class="container footer-inner"><div class="footer-brand"><img src="assets/mk-logo.png" alt="MK logo"><div><b>Mahmoud Karem Mahmoud</b><span>Full-Stack Developer · Angular & ASP.NET Core</span></div></div><div class="footer-right"><span>© 2026 Mahmoud Karem</span><button (click)="scrollTo('home')">Back to top ↑</button></div></div></footer>
+
+@if (selected(); as project) {<div class="modal-backdrop" (click)="closeProject()"><article class="modal" (click)="$event.stopPropagation()"><button class="modal-close" (click)="closeProject()">×</button><div class="modal-visual"><img src="assets/mk-logo.png" alt="MK logo"><span>{{ project.category }}</span><b>{{ project.title }}</b></div><div class="modal-body"><p>{{ project.description }}</p><h4>Key features</h4><ul>@for (feature of project.features; track feature){<li>{{ feature }}</li>}</ul><h4>Technology</h4><div class="chips">@for (tech of project.technologies; track tech){<span>{{ tech }}</span>}</div><div class="project-actions">@if (project.liveUrl) {<a class="project-action primary-action" [href]="project.liveUrl" target="_blank" rel="noopener noreferrer" (click)="$event.stopPropagation()">{{ project.liveLabel || 'Live Demo' }} <span>↗</span></a>} @if (project.githubUrl) {<a class="project-action secondary-action" [href]="project.githubUrl" target="_blank" rel="noopener noreferrer" (click)="$event.stopPropagation()">GitHub <span>↗</span></a>}</div></div></article></div>}
