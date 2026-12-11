@@ -30,3 +30,8 @@
 .secondary-action{background:transparent;color:var(--text);border:1px solid var(--line)}
 .secondary-action:hover{border-color:rgba(45,140,255,.45);color:var(--blue2);background:rgba(45,140,255,.06)}
 @media(max-width:620px){.project-actions{flex-direction:column}.project-action{width:100%}}
+
+/* Experience list, certifications */
+.experience-list{display:grid;gap:22px}.exp-link{display:inline-block;margin-top:6px;font-size:12px;color:var(--blue2);text-decoration:none}.exp-link:hover{text-decoration:underline}
+.certifications{margin-top:15px;border:1px solid var(--line);background:var(--bg);border-radius:17px;padding:24px 28px}.certifications h3{font-size:18px;margin:0 0 6px}.cert-item{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:14px 0;border-top:1px solid var(--line)}.cert-item:first-of-type{border-top:0}.cert-item b,.cert-item small{display:block}.cert-item b{font-size:15px}.cert-item small{font-size:12px;color:var(--muted);margin-top:4px}.cert-item>span{font-size:12px;color:var(--muted);white-space:nowrap}
+@media(max-width:620px){.certifications{padding:20px}.cert-item{flex-direction:column;align-items:flex-start;gap:6px}}
