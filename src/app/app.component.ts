@@ -15,13 +15,14 @@ export class AppComponent {
   private sectionIds = ['home','about','skills','experience','projects','education','contact'];
 
   constructor() {
-    const saved = localStorage.getItem('mk-theme');
+    let saved: string | null = null;
+    try { saved = localStorage.getItem('mk-theme'); } catch { /* storage unavailable */ }
     this.dark.set(saved !== 'light');
     document.documentElement.dataset['theme'] = this.dark() ? 'dark' : 'light';
   }
 
   toggleMenu() { this.menuOpen.update(v => !v); }
-  toggleTheme() { this.dark.update(v => !v); localStorage.setItem('mk-theme', this.dark() ? 'dark' : 'light'); document.documentElement.dataset['theme'] = this.dark() ? 'dark' : 'light'; }
+  toggleTheme() { this.dark.update(v => !v); try { localStorage.setItem('mk-theme', this.dark() ? 'dark' : 'light'); } catch { /* storage unavailable */ } document.documentElement.dataset['theme'] = this.dark() ? 'dark' : 'light'; }
   scrollTo(id: string) { this.menuOpen.set(false); document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   openProject(p: Project) { this.selected.set(p); document.body.style.overflow = 'hidden'; }
   closeProject() { this.selected.set(null); document.body.style.overflow = ''; }
