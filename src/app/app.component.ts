@@ -1,7 +1,7 @@
 import { Component, HostListener, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { profile, skillGroups, experience, education, languages, projects, Project } from './data';
+import { profile, skillGroups, experience, education, certifications, languages, projects, Project } from './data';
 
 @Component({
   selector: 'mk-root', standalone: true, imports: [CommonModule, FormsModule],
@@ -9,7 +9,7 @@ import { profile, skillGroups, experience, education, languages, projects, Proje
 })
 export class AppComponent {
   readonly profile = profile; readonly skillGroups = skillGroups; readonly experience = experience;
-  readonly education = education; readonly languages = languages; readonly projects = projects;
+  readonly education = education; readonly certifications = certifications; readonly languages = languages; readonly projects = projects;
   menuOpen = signal(false); dark = signal(true); active = signal('home'); selected = signal<Project | null>(null); sent = signal(false);
   contact = { name: '', email: '', subject: '', message: '' };
   private sectionIds = ['home','about','skills','experience','projects','education','contact'];
